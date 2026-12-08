@@ -1,0 +1,29 @@
+
+name: Membuat EXE Menu Makanan
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Mengambil Kode dari Repository
+        uses: actions/checkout@v4
+
+      - name: Menyiapkan Kompilator C++
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Mengompilasi Program C++
+        run: cl /EHsc /utf-8 main.cpp /Fe:MenuMakanan.exe
+        shell: cmd
+
+      - name: Mengunggah File EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Menu-Makanan-EXE
+          path: MenuMakanan.exe
